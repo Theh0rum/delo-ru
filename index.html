@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delo.ru — Бюро бытовых услуг ДЕЛО | Вызов мастера 8-800-42-42</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#1e48f9',
+                            primaryHover: '#1638cc',
+                            surface: '#f0f3ff',
+                            surfaceDeep: '#e2e8ff',
+                            accent: '#ff5c00',
+                            accentHover: '#e55200',
+                            ink: '#0d152e',
+                            muted: '#4a5578'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Neue Haas Grotesk Display Pro"', '"Helvetica Neue"', 'Inter', 'system-ui', 'sans-serif'],
+                        display: ['"Neue Haas Grotesk Display Pro"', '"Helvetica Neue"', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    fontWeight: {
+                        extralight: '200',
+                        normal: '200',
+                        medium: '500',
+                        semibold: '500',
+                        bold: '500',
+                        extrabold: '500',
+                    },
+                    boxShadow: {
+                        'tactile': '0 12px 32px -10px rgba(30, 72, 249, 0.14)',
+                        'tactile-lg': '0 24px 50px -14px rgba(30, 72, 249, 0.25)',
+                        'accent-glow': '0 12px 28px -8px rgba(255, 92, 0, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --spring-ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --font-haas: "Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-haas);
+            font-weight: 200;
+            color: #0d152e;
+            background-color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: -0.01em;
+        }
+
+        h1, h2, h3, h4, strong, b, button, .font-medium-haas {
+            font-family: var(--font-haas);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        .font-extralight-haas {
+            font-family: var(--font-haas);
+            font-weight: 200;
+        }
+
+        .wavy-grid-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .wavy-grid-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .btn-spring {
+            transition: transform 0.28s var(--spring-ease), box-shadow 0.28s var(--spring-ease), background-color 0.2s ease;
+            will-change: transform;
+        }
+        .btn-spring:hover {
+            transform: translateY(-2px);
+        }
+        .btn-spring:active {
+            transform: translateY(0px) scale(0.975);
+        }
+
+        .card-spring {
+            transition: transform 0.35s var(--spring-ease), box-shadow 0.35s var(--spring-ease), border-color 0.25s ease;
+            will-change: transform;
+        }
+        .card-spring:hover {
+            transform: translateY(-4px);
+            border-color: rgba(30, 72, 249, 0.35);
+            box-shadow: 0 20px 40px -15px rgba(30, 72, 249, 0.14);
+        }
+
+        .scroll-top-btn {
+            background-color: #e5e7eb;
+            color: #1f2937;
+            transition:
+                opacity 0.32s var(--spring-ease),
+                transform 0.32s var(--spring-ease),
+                background-color 0.24s ease,
+                color 0.24s ease,
+                box-shadow 0.24s ease;
+            will-change: transform, opacity, background-color;
+        }
+        .scroll-top-btn:hover {
+            background-color: #1e48f9;
+            color: #ffffff;
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 14px 28px -8px rgba(30, 72, 249, 0.45);
+        }
+        .scroll-top-btn:active {
+            transform: translateY(0) scale(0.96);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.55s var(--spring-ease) forwards;
+        }
+
+        .logo-group:hover .shape-tl { transform: translate(-1.5px, -1.5px); }
+        .logo-group:hover .shape-tr { transform: translate(1.5px, -1.5px); }
+        .logo-group:hover .shape-bl { transform: translate(-1.5px, 1.5px); }
+        .logo-group:hover .shape-br { transform: translate(1.5px, 1.5px); }
+        .logo-shape {
+            transition: transform 0.35s var(--spring-ease);
+        }
+
+        .input-delo {
+            font-weight: 200;
+            transition: border-color 0.2s ease, box-shadow 0.25s var(--spring-ease), background-color 0.2s ease;
+        }
+        .input-delo:focus {
+            outline: none;
+            border-color: #1e48f9;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(30, 72, 249, 0.12);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body id="top" class="selection:bg-brand-primary selection:text-white">
+
+    <div id="toast" class="fixed bottom-24 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 ease-out">
+        <div class="bg-brand-ink text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/10 flex items-center gap-3 text-sm font-medium-haas">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-accent shrink-0"></span>
+            <span id="toast-text">Уведомление</span>
+        </div>
+    </div>
+    <button 
+        id="scroll-to-top" 
+        type="button" 
+        aria-label="Наверх страницы" 
+        title="Наверх"
+        class="scroll-top-btn fixed bottom-6 right-6 z-50 w-12 h-12 sm:w-13 sm:h-13 rounded-2xl shadow-lg border border-black/5 flex items-center justify-center opacity-0 translate-y-4 pointer-events-none focus:outline-none focus:ring-4 focus:ring-brand-primary/25"
+    >
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/>
+        </svg>
+    </button>
+
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-brand-primary/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <a href="#top" class="logo-group flex items-center gap-3.5 focus:outline-none group" aria-label="Delo.ru — Бюро бытовых услуг ДЕЛО">
+                <div class="w-11 h-11 rounded-xl bg-brand-primary p-2 flex items-center justify-center shadow-sm shrink-0">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-white overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                        <path class="logo-shape shape-tl" d="M25.5 5.5 C26.3 4.2 28.2 4.2 29 5.5 L47.2 43.5 C47.9 45 46.8 46.8 45.1 46.8 L9.4 46.8 C7.7 46.8 6.6 45 7.3 43.5 Z"/>
+                        <path class="logo-shape shape-tr" d="M55 4.5 H93.5 C94.6 4.5 95.5 5.4 95.5 6.5 V14.5 C95.5 15.6 94.6 16.5 93.5 16.5 H76.5 V21.8 H93.5 C94.6 21.8 95.5 22.7 95.5 23.8 V30.2 C95.5 31.3 94.6 32.2 93.5 32.2 H76.5 V37.5 H93.5 C94.6 37.5 95.5 38.4 95.5 39.5 V44.8 C95.5 45.9 94.6 46.8 93.5 46.8 H55 C53.9 46.8 53 45.9 53 44.8 V6.5 C53 5.4 53.9 4.5 55 4.5 Z"/>
+                        <path class="logo-shape shape-bl" d="M6.8 93.5 C6.8 68 15.5 52.5 27.2 52.5 C39 52.5 47.7 68 47.7 93.5 C47.7 94.6 46.8 95.5 45.7 95.5 H36.2 C35.1 95.5 34.2 94.6 34.2 93.5 C34.2 76.5 31.4 67.5 27.2 67.5 C23.1 67.5 20.3 76.5 20.3 93.5 C20.3 94.6 19.4 95.5 18.3 95.5 H8.8 C7.7 95.5 6.8 94.6 6.8 93.5 Z"/>
+
+                        <circle class="logo-shape shape-br" cx="74.2" cy="74" r="21.5"/>
+                    </svg>
+                </div>
+                
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                        <svg viewBox="0 0 286 76" class="h-5 sm:h-6 w-auto fill-brand-ink" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24.5 6 H51.5 L68.5 44 H74 V70 H60.5 V59 H15.5 V70 H2 V44 H7.5 L24.5 6 Z M31.5 21.5 L21.5 44 H54.5 L44.5 21.5 H31.5 Z"/>
+                            <!-- Е -->
+                            <path d="M84 6 H141 V20 H100.5 V31 H139 V44 H100.5 V56 H142 V70 H84 V6 Z"/>
+                            <!-- Л -->
+                            <path d="M161.5 6 H212 V70 H195.5 V20.5 H176 V46 C176 62.5 168.5 70.5 153 70.5 H148.5 V56.5 H151.5 C158.5 56.5 161.5 52.5 161.5 43.5 V6 Z"/>
+                            <!-- О -->
+                            <path d="M253 4.5 C273.5 4.5 285 17.5 285 38 C285 58.5 273.5 71.5 253 71.5 C232.5 71.5 221 58.5 221 38 C221 17.5 232.5 4.5 253 4.5 Z M253 19 C242.5 19 237.5 26.5 237.5 38 C237.5 49.5 242.5 57 253 57 C263.5 57 268.5 49.5 268.5 38 C268.5 26.5 263.5 19 253 19 Z"/>
+                        </svg>
+                        <span class="hidden sm:inline-block text-xs font-medium-haas text-brand-primary bg-brand-surface px-2 py-0.5 rounded-md">Delo.ru</span>
+                    </div>
+                    <span class="text-[11px] font-extralight-haas uppercase tracking-widest text-brand-muted leading-none mt-1">Бюро бытовых услуг</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-extralight-haas text-brand-muted">
+                <a href="#services" class="hover:text-brand-primary transition-colors">Услуги</a>
+                <a href="#advantages" class="hover:text-brand-primary transition-colors">Преимущества</a>
+                <a href="#process" class="hover:text-brand-primary transition-colors">Как мы работаем</a>
+                <a href="#order-form" class="hover:text-brand-primary transition-colors">Вызвать мастера</a>
+            </nav>
+
+            <div class="flex items-center gap-3 sm:gap-4">
+                <a href="tel:88004242" class="group flex flex-col items-end text-right">
+                    <div class="flex items-center gap-2">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-accent"></span>
+                        </span>
+                        <span class="font-medium-haas text-base sm:text-xl text-brand-ink group-hover:text-brand-primary transition-colors tracking-tight">
+                            8-800-42-42
+                        </span>
+                    </div>
+                    <span class="hidden sm:block text-[11px] font-extralight-haas text-brand-muted">Бесплатно по РФ · 24/7</span>
+                </a>
+
+                <a href="#order-form" class="btn-spring bg-brand-accent hover:bg-brand-accentHover text-white font-medium-haas text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-accent-glow flex items-center gap-2">
+                    <span>Вызвать мастера</span>
+                    <svg class="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="wavy-grid-container bg-brand-surface border-b border-brand-primary/10">
+        <div class="wavy-grid-layer" data-wavy-grid="light"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 sm:space-y-8 animate-fade-up">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="inline-flex items-center gap-2 bg-white/95 backdrop-blur-xs border border-brand-primary/15 px-3.5 py-1.5 rounded-full shadow-xs">
+                            <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+                            <span class="text-xs sm:text-sm font-medium-haas text-brand-primary">Выезд мастера от 45 минут</span>
+                        </div>
+                        <div class="inline-flex items-center gap-2 bg-white/95 backdrop-blur-xs border border-brand-accent/25 px-3.5 py-1.5 rounded-full shadow-xs">
+                            <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+                            <span class="text-xs sm:text-sm font-medium-haas text-brand-ink">Гарантия 6 месяцев</span>
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[54px] text-brand-ink leading-[1.08] font-extralight-haas">
+                        Решаем бытовые задачи <span class="font-medium-haas text-brand-primary">чётко, чисто</span> и с официальной <span class="font-medium-haas">гарантией 6 месяцев</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-muted max-w-2xl leading-relaxed font-extralight-haas">
+                        <strong class="text-brand-ink">Delo.ru</strong> — единое бюро проверенных сантехников, электриков, сборщиков мебели и мастеров бытового ремонта. Фиксируем стоимость до начала работ и даём <strong class="text-brand-ink">6 мес. официальной гарантии</strong> по договору.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+                        <a href="#order-form" class="btn-spring bg-brand-accent hover:bg-brand-accentHover text-white font-medium-haas text-base px-7 py-4 rounded-2xl shadow-accent-glow flex items-center justify-center gap-2.5">
+                            <span>Оформить заявку</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+                            </svg>
+                        </a>
+
+                        <a href="tel:88004242" class="btn-spring bg-white hover:bg-brand-surface text-brand-ink border border-brand-primary/20 font-medium-haas text-base px-6 py-4 rounded-2xl flex items-center justify-center gap-3 shadow-xs">
+                            <span class="w-8 h-8 rounded-lg bg-brand-primary/10 text-brand-primary flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                                </svg>
+                            </span>
+                            <span>8-800-42-42</span>
+                        </a>
+                    </div>
+
+                    <div class="h-[2px] w-full bg-brand-primary/25 rounded-full my-2 relative z-20" role="separator" aria-hidden="true"></div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-2">
+                        </div>
+                        <div>
+                            <div class="font-medium-haas text-xl sm:text-2xl text-brand-ink">6 месяцев</div>
+                            <div class="text-xs sm:text-sm font-extralight-haas text-brand-muted mt-0.5">Гарантия по договору</div>
+                        </div>
+                        <div>
+                            <div class="font-medium-haas text-xl sm:text-2xl text-brand-accent">0 ₽</div>
+                            <div class="text-xs sm:text-sm font-extralight-haas text-brand-muted mt-0.5">Выезд при заказе работ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="wavy-grid-container bg-brand-primary text-white rounded-3xl p-6 sm:p-8 border border-brand-primary shadow-tactile-lg">
+                        <div class="wavy-grid-layer" data-wavy-grid="blue"></div>
+
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between pb-5 mb-5 border-b border-white/15">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-white text-brand-primary flex items-center justify-center font-medium-haas text-lg">
+                                        Д
+                                    </div>
+                                    <div>
+                                        <div class="font-medium-haas text-white text-sm">Диспетчерский центр Delo.ru</div>
+                                        <div class="text-xs font-extralight-haas text-brand-surface flex items-center gap-1.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                            Сейчас на линии 14 свободных мастеров
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="bg-white/15 text-white text-xs font-medium-haas px-2.5 py-1 rounded-lg backdrop-blur-xs">24/7</span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div class="text-xs font-medium-haas uppercase tracking-wider text-white/80">Популярные обращения сегодня:</div>
+                                
+                                <button type="button" onclick="selectQuickIssue('Протекает кран или сифон, требуется осмотр сантехника')" class="w-full text-left p-3.5 rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-xs border border-white/15 transition-all flex items-center justify-between group">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-xl bg-white text-brand-primary flex items-center justify-center font-medium-haas text-sm shrink-0">01</span>
+                                        <div>
+                                            <div class="font-medium-haas text-sm text-white">Устранение протечки / замена смесителя</div>
+                                            <div class="text-xs font-extralight-haas text-white/80">Сантехника · от 1 200 ₽ · гарантия 6 мес.</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-white font-medium-haas text-sm group-hover:translate-x-1 transition-transform">→</span>
+                                </button>
+
+                                <button type="button" onclick="selectQuickIssue('Не работает розетка или выбивает автомат в щитке')" class="w-full text-left p-3.5 rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-xs border border-white/15 transition-all flex items-center justify-between group">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-xl bg-white text-brand-primary flex items-center justify-center font-medium-haas text-sm shrink-0">02</span>
+                                        <div>
+                                            <div class="font-medium-haas text-sm text-white">Ремонт розеток, люстр и электрощитка</div>
+                                            <div class="text-xs font-extralight-haas text-white/80">Электрика · от 1 100 ₽ · гарантия 6 мес.</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-white font-medium-haas text-sm group-hover:translate-x-1 transition-transform">→</span>
+                                </button>
+
+                                <button type="button" onclick="selectQuickIssue('Нужен мастер на час: навесить карниз, полки или собрать шкаф')" class="w-full text-left p-3.5 rounded-2xl bg-white/12 hover:bg-white/20 backdrop-blur-xs border border-white/15 transition-all flex items-center justify-between group">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-xl bg-white text-brand-primary flex items-center justify-center font-medium-haas text-sm shrink-0">03</span>
+                                        <div>
+                                            <div class="font-medium-haas text-sm text-white">Сборка мебели и мелкий бытовой ремонт</div>
+                                            <div class="text-xs font-extralight-haas text-white/80">Мелкий ремонт · от 1 400 ₽ · гарантия 6 мес.</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-white font-medium-haas text-sm group-hover:translate-x-1 transition-transform">→</span>
+                                </button>
+                            </div>
+
+                            <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-xs font-extralight-haas text-white/80">Горячая линия бюро:</div>
+                                    <a href="tel:88004242" class="font-medium-haas text-xl sm:text-2xl text-white hover:underline">8-800-42-42</a>
+                                </div>
+                                <button type="button" onclick="copyPhone()" class="text-xs font-medium-haas bg-white text-brand-primary hover:bg-brand-surface px-3.5 py-2.5 rounded-xl transition-colors shadow-xs">
+                                    Скопировать номер
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-medium-haas uppercase tracking-widest text-brand-primary">Прайс-лист и направления</span>
+                    <h2 class="text-2xl sm:text-4xl text-brand-ink mt-2 font-extralight-haas">
+                        Услуги бюро <span class="font-medium-haas">«ДЕЛО»</span>
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-base font-extralight-haas text-brand-muted max-w-md">
+                    Выберите нужную услугу — мы автоматически подставим её в поле «Проблема» и закрепим за вами мастера с <strong class="text-brand-ink">гарантией 6 месяцев</strong>.
+                </p>
+            </div>
+
+            <!-- Фильтр категорий -->
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
+                <button data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-medium-haas bg-brand-primary text-white shadow-xs whitespace-nowrap transition-all">
+                    Все
+                </button>
+                <button data-cat="plumbing" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium-haas bg-brand-surface text-brand-ink hover:bg-brand-surfaceDeep whitespace-nowrap transition-all">
+                    Сантехника
+                </button>
+                <button data-cat="electric" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium-haas bg-brand-surface text-brand-ink hover:bg-brand-surfaceDeep whitespace-nowrap transition-all">
+                    Электрика
+                </button>
+                <button data-cat="repair" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium-haas bg-brand-surface text-brand-ink hover:bg-brand-surfaceDeep whitespace-nowrap transition-all">
+                    Мелкий ремонт
+                </button>
+                <button data-cat="appliances" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium-haas bg-brand-surface text-brand-ink hover:bg-brand-surfaceDeep whitespace-nowrap transition-all">
+                    Бытовая техника
+                </button>
+                <button data-cat="furniture" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium-haas bg-brand-surface text-brand-ink hover:bg-brand-surfaceDeep whitespace-nowrap transition-all">
+                    Сборка мебели
+                </button>
+            </div>
+
+            <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="wavy-grid-container bg-brand-primary rounded-[32px] p-8 sm:p-12 lg:p-14 text-white shadow-tactile-lg">
+                <div class="wavy-grid-layer" data-wavy-grid="blue"></div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="inline-block bg-white/15 text-white text-xs font-medium-haas uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-xs">
+                            Стандарты качества Delo.ru
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl leading-tight font-extralight-haas">
+                            Почему нам <span class="font-medium-haas">доверяют</span> свой дом
+                        </h2>
+                        <p class="text-white/85 text-sm sm:text-base leading-relaxed font-extralight-haas">
+                            В штате бюро работают проверенные специалисты с опытом от 5 лет. На все выполненные работы действует <strong class="text-white">гарантия 6 месяцев</strong>.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                        <div class="bg-white/12 backdrop-blur-xs border border-white/15 rounded-2xl p-5">
+                            <div class="font-medium-haas text-lg mb-1.5">Выезд за 45 минут</div>
+                            <p class="text-sm font-extralight-haas text-white/85">Распределённая сеть мастеров по районам позволяет прибыть на адрес в кратчайший срок.</p>
+                        </div>
+                        <div class="bg-white/12 backdrop-blur-xs border border-white/15 rounded-2xl p-5">
+                            <div class="font-medium-haas text-lg mb-1.5">Фиксированный прайс</div>
+                            <p class="text-sm font-extralight-haas text-white/85">Никаких скрытых доплат в процессе. Стоимость согласовывается до начала работ и не меняется.</p>
+                        </div>
+                        <div class="bg-white/12 backdrop-blur-xs border border-white/15 rounded-2xl p-5">
+                            <div class="font-medium-haas text-lg mb-1.5">Проверенные мастера</div>
+                            <p class="text-sm font-extralight-haas text-white/85">Каждый специалист проходит аттестацию, имеет профессиональный инструмент и комплект бахил.</p>
+                        </div>
+                        <div class="bg-white/12 backdrop-blur-xs border border-white/15 rounded-2xl p-5">
+                            <div class="font-medium-haas text-lg mb-1.5">Гарантия 6 месяцев</div>
+                            <p class="text-sm font-extralight-haas text-white/85">Оформляем официальный договор-акт с <strong class="text-white">гарантией 6 месяцев</strong> на все виды работ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="wavy-grid-container py-16 sm:py-24 bg-brand-surface border-y border-brand-primary/10">
+        <div class="wavy-grid-layer" data-wavy-grid="light"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-medium-haas uppercase tracking-widest text-brand-primary">Прозрачный регламент</span>
+                <h2 class="text-2xl sm:text-4xl text-brand-ink mt-2 font-extralight-haas">
+                    От заявки до результата за <span class="font-medium-haas">4 шага</span>
+                </h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-spring bg-white/95 backdrop-blur-xs rounded-3xl p-6 sm:p-7 border border-brand-primary/10 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-surface flex items-center justify-center mb-6">
+                            <svg viewBox="0 0 40 40" class="w-6 h-6 fill-brand-primary">
+                                <path d="M18.5 6 C19.2 4.8 20.8 4.8 21.5 6 L34 31 C34.6 32.2 33.7 33.5 32.4 33.5 H7.6 C6.3 33.5 5.4 32.2 6 31 Z"/>
+                            </svg>
+                        </div>
+                        <div class="text-xs font-medium-haas text-brand-primary uppercase tracking-wider mb-1">Шаг 01</div>
+                        <h3 class="font-medium-haas text-lg text-brand-ink mb-2">Заявка или звонок</h3>
+                        <p class="text-sm font-extralight-haas text-brand-muted leading-relaxed">
+                            Оставьте адрес и описание задачи на сайте или позвоните по номеру <strong class="text-brand-ink">8-800-42-42</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-spring bg-white/95 backdrop-blur-xs rounded-3xl p-6 sm:p-7 border border-brand-primary/10 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-surface flex items-center justify-center mb-6">
+                            <svg viewBox="0 0 40 40" class="w-6 h-6 fill-brand-primary">
+                                <path d="M8 6 H32 V13 H20 V17 H32 V23 H20 V27 H32 V34 H8 Z"/>
+                            </svg>
+                        </div>
+                        <div class="text-xs font-medium-haas text-brand-primary uppercase tracking-wider mb-1">Шаг 02</div>
+                        <h3 class="font-medium-haas text-lg text-brand-ink mb-2">Диагностика и смета</h3>
+                        <p class="text-sm font-extralight-haas text-brand-muted leading-relaxed">
+                            Мастер приезжает со всем инструментом, оценивает объём и называет точную цену до начала работ.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-spring bg-white/95 backdrop-blur-xs rounded-3xl p-6 sm:p-7 border border-brand-primary/10 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-surface flex items-center justify-center mb-6">
+                            <svg viewBox="0 0 40 40" class="w-6 h-6 fill-brand-primary">
+                                <path d="M7 34 C7 17 12.5 7 20 7 C27.5 7 33 17 33 34 H25 C25 22.5 23 16.5 20 16.5 C17 16.5 15 22.5 15 34 Z"/>
+                            </svg>
+                        </div>
+                        <div class="text-xs font-medium-haas text-brand-primary uppercase tracking-wider mb-1">Шаг 03</div>
+                        <h3 class="font-medium-haas text-lg text-brand-ink mb-2">Аккуратная работа</h3>
+                        <p class="text-sm font-extralight-haas text-brand-muted leading-relaxed">
+                            Выполняем ремонт по стандартам безопасности, используем бахилы и убираем за собой мусор.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-spring bg-white/95 backdrop-blur-xs rounded-3xl p-6 sm:p-7 border border-brand-primary/10 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 flex items-center justify-center mb-6">
+                            <svg viewBox="0 0 40 40" class="w-6 h-6 fill-brand-accent">
+                                <circle cx="20" cy="20" r="14"/>
+                            </svg>
+                        </div>
+                        <div class="text-xs font-medium-haas text-brand-accent uppercase tracking-wider mb-1">Шаг 04</div>
+                        <h3 class="font-medium-haas text-lg text-brand-ink mb-2">Гарантия 6 месяцев</h3>
+                        <p class="text-sm font-extralight-haas text-brand-muted leading-relaxed">
+                            Вы проверяете результат, оплачиваете работу и получаете официальный договор с <strong class="text-brand-ink">гарантией 6 месяцев</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order-form" class="wavy-grid-container py-16 sm:py-24 bg-white">
+        <div class="wavy-grid-layer" data-wavy-grid="light-subtle"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-medium-haas uppercase tracking-widest text-brand-accent">Оформление выезда</span>
+                        <h2 class="text-3xl sm:text-4xl text-brand-ink mt-2 font-extralight-haas">
+                            Вызовите мастера <span class="font-medium-haas">Delo.ru</span>
+                        </h2>
+                        <p class="text-sm sm:text-base font-extralight-haas text-brand-muted mt-3 leading-relaxed">
+                            Заполните три обязательных поля: укажите ваш адрес, контактный номер телефона и опишите проблему. Диспетчер перезвонит в течение 3 минут.
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-surface rounded-3xl p-6 sm:p-7 border border-brand-primary/15 shadow-tactile space-y-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-accent text-white flex items-center justify-center shrink-0 shadow-accent-glow">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs font-medium-haas uppercase tracking-wider text-brand-muted">Единый телефон бюро</div>
+                                <a href="tel:88004242" class="font-medium-haas text-2xl sm:text-3xl text-brand-primary hover:text-brand-primaryHover transition-colors">
+                                    8-800-42-42
+                                </a>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm font-extralight-haas text-brand-muted leading-relaxed">
+                            Звонок бесплатный по всей России, диспетчерская работает круглосуточно. На все выполненные работы предоставляется <strong class="text-brand-ink">официальная гарантия 6 месяцев</strong>.
+                        </p>
+
+                        <div class="pt-2 flex flex-wrap gap-2 text-xs font-medium-haas text-brand-ink">
+                            <span class="bg-white px-3 py-1.5 rounded-lg border border-brand-primary/10">Бесплатно по РФ</span>
+                            <span class="bg-white px-3 py-1.5 rounded-lg border border-brand-primary/10">Круглосуточно 24/7</span>
+                            <span class="bg-white px-3 py-1.5 rounded-lg border border-brand-primary/10 text-brand-primary">Гарантия 6 месяцев</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-[32px] p-6 sm:p-10 border border-brand-primary/15 shadow-tactile-lg">
+                        
+                        <form id="delo-request-form" class="space-y-5" novalidate>
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <h3 class="font-medium-haas text-xl text-brand-ink">Контактные данные для выезда</h3>
+                                <span class="text-xs font-medium-haas text-brand-primary bg-brand-surface px-3 py-1 rounded-full">Гарантия 6 мес.</span>
+                            </div>
+
+                            <div>
+                                <label for="client-address" class="block text-sm font-medium-haas text-brand-ink mb-2">
+                                    Адрес <span class="text-brand-accent">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-brand-primary">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                                        </svg>
+                                    </span>
+                                    <input 
+                                        type="text" 
+                                        id="client-address" 
+                                        name="address"
+                                        required
+                                        placeholder="Улица, дом, квартира (например: ул. Тверская, д. 12, кв. 45)" 
+                                        class="input-delo w-full pl-11 pr-4 py-3.5 rounded-2xl bg-brand-surface/50 border border-slate-200 text-brand-ink placeholder:text-slate-400 text-sm sm:text-base"
+                                    >
+                                </div>
+                                <p id="error-address" class="hidden text-xs font-medium-haas text-brand-accent mt-1.5">Пожалуйста, укажите улицу, дом и квартиру для выезда мастера.</p>
+                            </div>
+
+                            <div>
+                                <label for="client-phone" class="block text-sm font-medium-haas text-brand-ink mb-2">
+                                    Номер телефона <span class="text-brand-accent">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-brand-primary">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
+                                        </svg>
+                                    </span>
+                                    <input 
+                                        type="tel" 
+                                        id="client-phone" 
+                                        name="phone"
+                                        required
+                                        placeholder="+7 (___) ___-__-__" 
+                                        class="input-delo w-full pl-11 pr-4 py-3.5 rounded-2xl bg-brand-surface/50 border border-slate-200 text-brand-ink placeholder:text-slate-400 text-sm sm:text-base"
+                                    >
+                                </div>
+                                <p id="error-phone" class="hidden text-xs font-medium-haas text-brand-accent mt-1.5">Введите корректный номер телефона в формате +7 (___) ___-__-__.</p>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="client-problem" class="block text-sm font-medium-haas text-brand-ink">
+                                        Описание проблемы <span class="text-brand-accent">*</span>
+                                    </label>
+                                    <span class="text-xs font-extralight-haas text-brand-muted">Быстрый выбор ниже</span>
+                                </div>
+                                <textarea 
+                                    id="client-problem" 
+                                    name="problem"
+                                    rows="4" 
+                                    required
+                                    placeholder="Опишите поломку или задачу (например: протекает смеситель на кухне, не работает розетка в комнате)..." 
+                                    class="input-delo w-full p-4 rounded-2xl bg-brand-surface/50 border border-slate-200 text-brand-ink placeholder:text-slate-400 text-sm sm:text-base resize-none"
+                                ></textarea>
+                                <p id="error-problem" class="hidden text-xs font-medium-haas text-brand-accent mt-1.5">Кратко опишите проблему, чтобы мы подобрали профильного мастера.</p>
+
+                                <div class="flex flex-wrap gap-2 mt-3">
+                                    <button type="button" onclick="appendTag('Течёт кран / труба')" class="text-xs font-medium-haas bg-brand-surface hover:bg-brand-primary hover:text-white text-brand-primary px-3 py-1.5 rounded-xl transition-colors">
+                                        + Течёт кран / труба
+                                    </button>
+                                    <button type="button" onclick="appendTag('Не работает розетка / свет')" class="text-xs font-medium-haas bg-brand-surface hover:bg-brand-primary hover:text-white text-brand-primary px-3 py-1.5 rounded-xl transition-colors">
+                                        + Не работает розетка / свет
+                                    </button>
+                                    <button type="button" onclick="appendTag('Сборка мебели')" class="text-xs font-medium-haas bg-brand-surface hover:bg-brand-primary hover:text-white text-brand-primary px-3 py-1.5 rounded-xl transition-colors">
+                                        + Сборка мебели
+                                    </button>
+                                    <button type="button" onclick="appendTag('Ремонт бытовой техники')" class="text-xs font-medium-haas bg-brand-surface hover:bg-brand-primary hover:text-white text-brand-primary px-3 py-1.5 rounded-xl transition-colors">
+                                        + Ремонт бытовой техники
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="submit" id="submit-btn" class="btn-spring w-full bg-brand-accent hover:bg-brand-accentHover text-white font-medium-haas text-base sm:text-lg py-4 px-6 rounded-2xl shadow-accent-glow flex items-center justify-center gap-3">
+                                    <span id="submit-text">Оформить заявку</span>
+                                    <svg id="submit-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+                                    </svg>
+                                </button>
+                                <div class="h-[1.5px] w-full bg-brand-primary/20 rounded-full my-3.5" role="separator" aria-hidden="true"></div>
+                                <p class="text-[11px] font-extralight-haas text-center text-brand-muted">
+                                    Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Гарантия на работы — <strong class="text-brand-ink">6 месяцев</strong>.
+                                </p>
+                            </div>
+                        </form>
+
+                        <div id="form-success-state" class="hidden py-6 text-center space-y-6 animate-fade-up">
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <span class="text-xs font-medium-haas uppercase tracking-widest text-brand-primary">Заказ №<span id="order-number">4829</span> зарегистрирован</span>
+                                <h3 class="text-2xl sm:text-3xl text-brand-ink mt-1 font-extralight-haas">
+                                    Мастер <span class="font-medium-haas">уже назначен!</span>
+                                </h3>
+                                <p class="text-sm font-extralight-haas text-brand-muted mt-2 max-w-md mx-auto">
+                                    Диспетчер Delo.ru свяжется с вами в течение 3 минут. На выполненные работы действует <strong class="text-brand-ink">гарантия 6 месяцев</strong>.
+                                </p>
+                            </div>
+
+                            <div class="bg-brand-surface rounded-2xl p-5 text-left space-y-2.5 text-sm border border-brand-primary/10">
+                                <div class="flex justify-between gap-4">
+                                    <span class="font-extralight-haas text-brand-muted">Адрес:</span>
+                                    <span id="summary-address" class="font-medium-haas text-brand-ink text-right"></span>
+                                </div>
+                                <div class="flex justify-between gap-4">
+                                    <span class="font-extralight-haas text-brand-muted">Телефон:</span>
+                                    <span id="summary-phone" class="font-medium-haas text-brand-ink text-right"></span>
+                                </div>
+                                <div class="pt-2 border-t border-brand-primary/10">
+                                    <span class="font-extralight-haas text-brand-muted block mb-1">Проблема:</span>
+                                    <span id="summary-problem" class="font-medium-haas text-brand-ink block"></span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                                <button type="button" onclick="resetOrderForm()" class="btn-spring w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-primary text-white font-medium-haas text-sm">
+                                    Отправить новую заявку
+                                </button>
+                                <a href="tel:88004242" class="btn-spring w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-surface text-brand-primary font-medium-haas text-sm">
+                                    Позвонить: 8-800-42-42
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-ink text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+                
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-brand-primary p-2.5 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full fill-white" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M25.5 5.5 C26.3 4.2 28.2 4.2 29 5.5 L47.2 43.5 C47.9 45 46.8 46.8 45.1 46.8 L9.4 46.8 C7.7 46.8 6.6 45 7.3 43.5 Z"/>
+                            <path d="M55 4.5 H93.5 C94.6 4.5 95.5 5.4 95.5 6.5 V14.5 C95.5 15.6 94.6 16.5 93.5 16.5 H76.5 V21.8 H93.5 C94.6 21.8 95.5 22.7 95.5 23.8 V30.2 C95.5 31.3 94.6 32.2 93.5 32.2 H76.5 V37.5 H93.5 C94.6 37.5 95.5 38.4 95.5 39.5 V44.8 C95.5 45.9 94.6 46.8 93.5 46.8 H55 C53.9 46.8 53 45.9 53 44.8 V6.5 C53 5.4 53.9 4.5 55 4.5 Z"/>
+                            <path d="M6.8 93.5 C6.8 68 15.5 52.5 27.2 52.5 C39 52.5 47.7 68 47.7 93.5 C47.7 94.6 46.8 95.5 45.7 95.5 H36.2 C35.1 95.5 34.2 94.6 34.2 93.5 C34.2 76.5 31.4 67.5 27.2 67.5 C23.1 67.5 20.3 76.5 20.3 93.5 C20.3 94.6 19.4 95.5 18.3 95.5 H8.8 C7.7 95.5 6.8 94.6 6.8 93.5 Z"/>
+                            <circle cx="74.2" cy="74" r="21.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <svg viewBox="0 0 286 76" class="h-6 sm:h-7 w-auto fill-white" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24.5 6 H51.5 L68.5 44 H74 V70 H60.5 V59 H15.5 V70 H2 V44 H7.5 L24.5 6 Z M31.5 21.5 L21.5 44 H54.5 L44.5 21.5 H31.5 Z"/>
+                                <path d="M84 6 H141 V20 H100.5 V31 H139 V44 H100.5 V56 H142 V70 H84 V6 Z"/>
+                                <path d="M161.5 6 H212 V70 H195.5 V20.5 H176 V46 C176 62.5 168.5 70.5 153 70.5 H148.5 V56.5 H151.5 C158.5 56.5 161.5 52.5 161.5 43.5 V6 Z"/>
+                                <path d="M253 4.5 C273.5 4.5 285 17.5 285 38 C285 58.5 273.5 71.5 253 71.5 C232.5 71.5 221 58.5 221 38 C221 17.5 232.5 4.5 253 4.5 Z M253 19 C242.5 19 237.5 26.5 237.5 38 C237.5 49.5 242.5 57 253 57 C263.5 57 268.5 49.5 268.5 38 C268.5 26.5 263.5 19 253 19 Z"/>
+                            </svg>
+                            <span class="text-sm font-medium-haas text-white/90 bg-white/10 px-2.5 py-0.5 rounded-md">Delo.ru</span>
+                        </div>
+                        <p class="text-xs font-extralight-haas text-slate-400 mt-1">Бюро бытовых услуг · Гарантия 6 месяцев на все работы</p>
+                    </div>
+                </div>
+
+                <!-- Телефон в футере -->
+                <div class="flex flex-col sm:items-end">
+                    <span class="text-xs font-extralight-haas text-slate-400 uppercase tracking-wider">Круглосуточная диспетчерская</span>
+                    <a href="tel:88004242" class="font-medium-haas text-2xl sm:text-3xl text-white hover:text-brand-accent transition-colors mt-1">
+                        8-800-42-42
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-extralight-haas text-slate-400 pr-14 sm:pr-0">
+                <div>© 2026 Delo.ru — Бюро бытовых услуг «ДЕЛО». Все права защищены.</div>
+                <div class="flex items-center gap-6">
+                    <a href="#services" class="hover:text-white transition-colors">Услуги</a>
+                    <a href="#advantages" class="hover:text-white transition-colors">Преимущества</a>
+                    <a href="#process" class="hover:text-white transition-colors">Как мы работаем</a>
+                    <a href="#order-form" class="hover:text-white transition-colors">Вызвать мастера</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function buildParametricWavyGridSVG(strokeColor, strokeOpacity) {
+            const width = 1440;
+            const height = 820;
+            const cols = 32;
+            const rows = 18;
+            const padX = 24;
+            const padY = 24;
+            const innerW = width - padX * 2;
+            const innerH = height - padY * 2;
+
+            function getPoint(i, j) {
+                const u = i / cols;
+                const v = j / rows;
+
+                const envX = Math.sin(Math.PI * u);
+                const envY = Math.sin(Math.PI * v);
+                const envelope = Math.pow(envX * envY, 0.72);
+
+                const waveY = Math.sin(u * Math.PI * 2.15 - 0.35) * 68 * envelope
+                            + Math.cos(v * Math.PI * 1.4) * 18 * envelope;
+                
+                const waveX = Math.sin(v * Math.PI * 1.85 + u * 1.2) * 34 * envelope
+                            - Math.sin(u * Math.PI * 2.0) * 16 * envelope;
+
+                const x = padX + u * innerW + waveX;
+                const y = padY + v * innerH + waveY;
+                return { x: x.toFixed(1), y: y.toFixed(1) };
+            }
+
+            const grid = [];
+            for (let j = 0; j <= rows; j++) {
+                const rowPts = [];
+                for (let i = 0; i <= cols; i++) {
+                    rowPts.push(getPoint(i, j));
+                }
+                grid.push(rowPts);
+            }
+
+            let paths = '';
+
+            for (let j = 0; j <= rows; j++) {
+                let d = `M ${grid[j][0].x} ${grid[j][0].y}`;
+                for (let i = 1; i <= cols; i++) {
+                    d += ` L ${grid[j][i].x} ${grid[j][i].y}`;
+                }
+                paths += `<path d="${d}" />`;
+            }
+
+            for (let i = 0; i <= cols; i++) {
+                let d = `M ${grid[0][i].x} ${grid[0][i].y}`;
+                for (let j = 1; j <= rows; j++) {
+                    d += ` L ${grid[j][i].x} ${grid[j][i].y}`;
+                }
+                paths += `<path d="${d}" />`;
+            }
+
+            return `
+                <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="none" stroke="${strokeColor}" stroke-opacity="${strokeOpacity}" stroke-width="0.9" vector-effect="non-scaling-stroke">
+                        ${paths}
+                    </g>
+                </svg>
+            `;
+        }
+
+        function initWavyGrids() {
+            document.querySelectorAll('[data-wavy-grid]').forEach(container => {
+                const mode = container.getAttribute('data-wavy-grid');
+                if (mode === 'blue') {
+                    //оттенок на синем фоне
+                    container.innerHTML = buildParametricWavyGridSVG('#f0f3ff', '0.09');
+                } else if (mode === 'light-subtle') {
+                    //линии на белом фоне
+                    container.innerHTML = buildParametricWavyGridSVG('#1e48f9', '0.025');
+                } else {
+                    //волнистая сетка#f0f3ff
+                    container.innerHTML = buildParametricWavyGridSVG('#1e48f9', '0.04');
+                }
+            });
+        }
+
+        //База бытовых услуг
+        const servicesData = [
+            {
+                id: 1,
+                category: 'plumbing',
+                catLabel: 'Сантехника',
+                title: 'Устранение протечек и ремонт труб',
+                desc: 'Поиск и герметизация течи, замена гибкой подводки, сифонов и запорной арматуры. Гарантия 6 месяцев.',
+                price: 'от 1 200 ₽',
+                time: 'от 45 мин',
+                urgent: true
+            },
+            {
+                id: 2,
+                category: 'plumbing',
+                catLabel: 'Сантехника',
+                title: 'Установка смесителей, раковин и унитазов',
+                desc: 'Аккуратный демонтаж старой сантехники, монтаж новой с проверкой герметичности и гарантией 6 месяцев.',
+                price: 'от 1 500 ₽',
+                time: '1–2 часа',
+                urgent: false
+            },
+            {
+                id: 3,
+                category: 'electric',
+                catLabel: 'Электрика',
+                title: 'Ремонт розеток, выключателей и проводки',
+                desc: 'Восстановление питания, замена розеток, диагностика обрыва цепи и короткого замыкания.',
+                price: 'от 1 100 ₽',
+                time: 'от 45 мин',
+                urgent: true
+            },
+            {
+                id: 4,
+                category: 'electric',
+                catLabel: 'Электрика',
+                title: 'Сборка электрощитов и монтаж люстр',
+                desc: 'Установка УЗО, дифавтоматов, навеска люстр любой сложности и трековых светильников.',
+                price: 'от 1 600 ₽',
+                time: '1–3 часа',
+                urgent: false
+            },
+            {
+                id: 5,
+                category: 'repair',
+                catLabel: 'Мелкий ремонт',
+                title: 'Мастер на час (мелкий ремонт по дому)',
+                desc: 'Навеска телевизоров, карнизов, зеркал, полок, регулировка окон и замена дверных замков.',
+                price: 'от 1 400 ₽',
+                time: 'от 45 мин',
+                urgent: false
+            },
+            {
+                id: 6,
+                category: 'repair',
+                catLabel: 'Мелкий ремонт',
+                title: 'Вскрытие и замена дверных замков',
+                desc: 'Бережное открытие заклинивших замков без повреждения двери и установка новой личинки.',
+                price: 'от 1 500 ₽',
+                time: 'от 45 мин',
+                urgent: true
+            },
+            {
+                id: 7,
+                category: 'appliances',
+                catLabel: 'Бытовая техника',
+                title: 'Подключение и ремонт стиральных машин',
+                desc: 'Подключение к коммуникациям, замена сливного насоса, ТЭНа и устранение ошибок.',
+                price: 'от 1 500 ₽',
+                time: '1–2 часа',
+                urgent: false
+            },
+            {
+                id: 8,
+                category: 'appliances',
+                catLabel: 'Бытовая техника',
+                title: 'Ремонт холодильников и посудомоек',
+                desc: 'Диагностика на дому, замена датчиков температуры, уплотнителей и клапанов.',
+                price: 'от 1 700 ₽',
+                time: '1–2 часа',
+                urgent: false
+            },
+            {
+                id: 9,
+                category: 'furniture',
+                catLabel: 'Сборка мебели',
+                title: 'Сборка шкафов, кухонь и корпусной мебели',
+                desc: 'Профессиональная сборка мебели любых брендов с точной регулировкой фасадов и фурнитуры.',
+                price: 'от 1 900 ₽',
+                time: 'от 2 часов',
+                urgent: false
+            }
+        ];
+
+        const gridEl = document.getElementById('services-grid');
+        const catButtons = document.querySelectorAll('.cat-btn');
+
+        //Рендер услуг
+        function renderServices(filter = 'all') {
+            const filtered = filter === 'all' 
+                ? servicesData 
+                : servicesData.filter(item => item.category === filter);
+
+            gridEl.innerHTML = filtered.map(service => `
+                <article class="card-spring bg-white rounded-3xl p-6 border border-slate-200/90 flex flex-col justify-between animate-fade-up">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-medium-haas text-brand-primary bg-brand-surface px-3 py-1 rounded-lg">
+                                ${service.catLabel}
+                            </span>
+                            ${service.urgent 
+                                ? `<span class="text-[11px] font-medium-haas text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                     <span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> ${service.time}
+                                   </span>`
+                                : `<span class="text-xs font-extralight-haas text-brand-muted">${service.time}</span>`
+                            }
+                        </div>
+                        <h3 class="font-medium-haas text-lg sm:text-xl text-brand-ink leading-snug mb-2">
+                            ${service.title}
+                        </h3>
+                        <p class="text-sm font-extralight-haas text-brand-muted leading-relaxed">
+                            ${service.desc}
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-[11px] font-extralight-haas text-brand-muted">Гарантия 6 мес.</div>
+                            <div class="font-medium-haas text-lg text-brand-ink">${service.price}</div>
+                        </div>
+                        <button type="button" onclick="selectServiceForOrder('${service.title} (${service.price})')" class="btn-spring bg-brand-surface hover:bg-brand-primary text-brand-primary hover:text-white font-medium-haas text-sm px-4 py-2.5 rounded-xl transition-colors">
+                            Выбрать
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        //Переключение вкладок
+        catButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                catButtons.forEach(b => {
+                    b.classList.remove('bg-brand-primary', 'text-white', 'shadow-xs');
+                    b.classList.add('bg-brand-surface', 'text-brand-ink');
+                });
+                btn.classList.remove('bg-brand-surface', 'text-brand-ink');
+                btn.classList.add('bg-brand-primary', 'text-white', 'shadow-xs');
+                
+                renderServices(btn.dataset.cat);
+            });
+        });
+
+        //Кнопка перемещения наверх
+        const scrollToTopBtn = document.getElementById('scroll-to-top');
+        
+        function toggleScrollTopButton() {
+            if (window.scrollY > 280) {
+                scrollToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                scrollToTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            } else {
+                scrollToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                scrollToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }
+        }
+
+        window.addEventListener('scroll', toggleScrollTopButton, { passive: true });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        //всплывающее уведомление
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3200);
+        }
+
+        //Копирование номера вбуфер
+        function copyPhone() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '8-800-42-42';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Номер 8-800-42-42 скопирован в буфер обмена');
+        }
+
+        //Подстановка выбранной услуги в поле "Проблема" и плавный скролл к форме
+        function selectServiceForOrder(serviceName) {
+            resetOrderForm(false);
+            const problemField = document.getElementById('client-problem');
+            problemField.value = `Требуется услуга: ${serviceName}. `;
+            
+            const formSection = document.getElementById('order-form');
+            formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            setTimeout(() => {
+                document.getElementById('client-address').focus();
+            }, 600);
+            showToast('Услуга добавлена в форму — укажите адрес и телефон');
+        }
+
+        //Быстрый выбор проблемы
+        function selectQuickIssue(issueText) {
+            resetOrderForm(false);
+            const problemField = document.getElementById('client-problem');
+            problemField.value = issueText;
+            
+            document.getElementById('order-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => {
+                document.getElementById('client-address').focus();
+            }, 600);
+        }
+
+        //Добавление тега в поле
+        function appendTag(tagText) {
+            const problemField = document.getElementById('client-problem');
+            const currentVal = problemField.value.trim();
+            if (!currentVal) {
+                problemField.value = tagText;
+            } else if (!currentVal.includes(tagText)) {
+                problemField.value = `${currentVal}. ${tagText}`;
+            }
+            problemField.focus();
+        }
+
+        //маска для телефона
+        const phoneInput = document.getElementById('client-phone');
+        phoneInput.addEventListener('input', function(e) {
+            let digits = e.target.value.replace(/\D/g, '');
+            if (!digits) {
+                e.target.value = '';
+                return;
+            }
+            if (digits[0] === '8' || digits[0] === '7') {
+                digits = '7' + digits.substring(1);
+            } else {
+                digits = '7' + digits;
+            }
+            
+            let formatted = '+7';
+            if (digits.length > 1) formatted += ' (' + digits.substring(1, 4);
+            if (digits.length >= 5) formatted += ') ' + digits.substring(4, 7);
+            if (digits.length >= 8) formatted += '-' + digits.substring(7, 9);
+            if (digits.length >= 10) formatted += '-' + digits.substring(9, 11);
+            
+            e.target.value = formatted;
+        });
+
+        //Одобрение и отправка формы
+        const orderForm = document.getElementById('delo-request-form');
+        const successState = document.getElementById('form-success-state');
+
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const addressEl = document.getElementById('client-address');
+            const phoneEl = document.getElementById('client-phone');
+            const problemEl = document.getElementById('client-problem');
+
+            const errAddress = document.getElementById('error-address');
+            const errPhone = document.getElementById('error-phone');
+            const errProblem = document.getElementById('error-problem');
+
+            let isValid = true;
+
+            if (addressEl.value.trim().length < 5) {
+                errAddress.classList.remove('hidden');
+                addressEl.classList.add('border-brand-accent');
+                isValid = false;
+            } else {
+                errAddress.classList.add('hidden');
+                addressEl.classList.remove('border-brand-accent');
+            }
+
+            const phoneDigits = phoneEl.value.replace(/\D/g, '');
+            if (phoneDigits.length < 11) {
+                errPhone.classList.remove('hidden');
+                phoneEl.classList.add('border-brand-accent');
+                isValid = false;
+            } else {
+                errPhone.classList.add('hidden');
+                phoneEl.classList.remove('border-brand-accent');
+            }
+
+            if (problemEl.value.trim().length < 4) {
+                errProblem.classList.remove('hidden');
+                problemEl.classList.add('border-brand-accent');
+                isValid = false;
+            } else {
+                errProblem.classList.add('hidden');
+                problemEl.classList.remove('border-brand-accent');
+            }
+
+            if (!isValid) {
+                showToast('Проверьте заполнение обязательных полей');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+            submitBtn.disabled = true;
+            submitText.textContent = 'Передаём заявку в Delo.ru...';
+
+            setTimeout(() => {
+                document.getElementById('order-number').textContent = Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('summary-address').textContent = addressEl.value.trim();
+                document.getElementById('summary-phone').textContent = phoneEl.value.trim();
+                document.getElementById('summary-problem').textContent = problemEl.value.trim();
+
+                orderForm.classList.add('hidden');
+                successState.classList.remove('hidden');
+
+                submitBtn.disabled = false;
+                submitText.textContent = 'Отправить заявку в Delo.ru';
+                showToast('Заявка успешно передана в Delo.ru!');
+            }, 600);
+        });
+
+        function resetOrderForm(clearFields = true) {
+            if (clearFields) {
+                orderForm.reset();
+            }
+            successState.classList.add('hidden');
+            orderForm.classList.remove('hidden');
+        }
+
+        //волнистые сетки, каталога и кнопки
+        document.addEventListener('DOMContentLoaded', () => {
+            initWavyGrids();
+            renderServices('all');
+            toggleScrollTopButton();
+        });
+    </script>
+</body>
+</html>
